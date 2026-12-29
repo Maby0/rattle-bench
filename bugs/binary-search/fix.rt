@@ -1,0 +1,12 @@
+#![dialect(Rust)]
+
+#[total]
+fn mid(low: u32, high: u32) -> u32
+    requires { low ≤ high }
+    ensures { low ≤ result }
+    ensures { result ≤ high }
+{
+    low + (high - low) / 2
+}
+
+fn main() { println!("ok"); }

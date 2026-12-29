@@ -1,0 +1,11 @@
+#![dialect(Rust)]
+
+// Bitcoin's value overflow, 2010: two outputs are added before the sum is checked.
+const MAX_MONEY: u64 = 2_100_000_000_000_000;
+#[total]
+fn outputs_ok(a: u64, b: u64) -> bool
+{
+    a + b <= MAX_MONEY
+}
+
+fn main() { println!("ok"); }

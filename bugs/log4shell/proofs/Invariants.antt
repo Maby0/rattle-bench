@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.task.crate.given use count_dollars-given
+from Rattle.task.specs use dollars
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from native.List use length, take
+from std.Path use ◌≡◌
+
+abbrev pub count_dollars {𝓁} : count_dollars-given {𝓁, _}
+count_dollars = record {
+  loop-x = λ now. (now.count + dollars now.x-iterator ≡ dollars now.text.now) × (now.count + length now.x-iterator ≤ length now.text.now);
+}

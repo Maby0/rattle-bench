@@ -1,0 +1,9 @@
+#![dialect(Rust)]
+
+#[total]
+fn heartbeat(payload: &[u8], claimed: usize) -> &[u8]
+{
+    if claimed > payload.len() { &payload[..0] } else { &payload[..claimed] }
+}
+
+fn main() { println!("ok"); }

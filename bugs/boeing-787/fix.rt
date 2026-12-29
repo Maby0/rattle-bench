@@ -1,0 +1,9 @@
+#![dialect(Rust)]
+
+#[total]
+fn tick(hundredths: u64) -> u64
+{
+    if hundredths == u64::MAX { hundredths } else { hundredths + 1 }
+}
+
+fn main() { println!("ok"); }

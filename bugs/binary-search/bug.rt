@@ -1,0 +1,13 @@
+#![dialect(Rust)]
+
+// Java's binary search, reported 2006: the midpoint overflows on very large arrays.
+#[total]
+fn mid(low: u32, high: u32) -> u32
+    requires { low ≤ high }
+    ensures { low ≤ result }
+    ensures { result ≤ high }
+{
+    (low + high) / 2
+}
+
+fn main() { println!("ok"); }

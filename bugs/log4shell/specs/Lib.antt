@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ, ◌+◌
+from native.Bool use ltb
+from std.List use List, [], ◌∷◌
+from std.Bool use cond
+
+-- How many bytes of a text are `$` (byte 36), the character that starts a lookup.
+abbrev pub dollars : List ℕ → ℕ
+dollars [] = 0
+dollars (x ∷ rest) = cond (ltb x 36) 0 (cond (ltb 36 x) 0 1) + dollars rest

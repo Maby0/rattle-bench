@@ -1,0 +1,11 @@
+#![dialect(Rust)]
+
+// Ariane 5, 1996: a number too large for 16 bits is converted to 16 bits, and the failed conversion is not handled.
+// Written with `bias as i16` instead, this PROVES: `as` wraps silently and the prover accepts that.
+#[total]
+fn convert(bias: i64) -> i16
+{
+    i16::try_from(bias).unwrap()
+}
+
+fn main() { println!("ok"); }

@@ -1,0 +1,10 @@
+#![dialect(Rust)]
+
+// Heartbleed, 2014: the reply echoes as many bytes as the request claims it sent.
+#[total]
+fn heartbeat(payload: &[u8], claimed: usize) -> &[u8]
+{
+    &payload[..claimed]
+}
+
+fn main() { println!("ok"); }

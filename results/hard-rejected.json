@@ -1,0 +1,128 @@
+[
+ {
+  "task": "page_count",
+  "model": "claude-haiku-5-5",
+  "body": "    let q = total / per_page;\n    let r = total % per_page;\n    prove! { q * per_page + r == total };\n    if r == 0 { q } else { q + 1 }",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "avg3",
+  "model": "claude-sonnet-5-6",
+  "body": "    let sum: u64 = a as u64 + b as u64 + c as u64;\n    prove! { sum \u2261 a + b + c };\n    let avg: u64 = sum / 3;\n    prove! { avg \u2264 u32::MAX };\n    avg as u32",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "avg3",
+  "model": "claude-opus-5-6",
+  "body": "    let sum: u64 = a as u64 + b as u64 + c as u64;\n    prove! { sum@ \u2261 a@ + b@ + c@ };\n    let avg: u64 = sum / 3;\n    prove! { avg@ \u2261 (a@ + b@ + c@) / 3 };\n    prove! { avg@ \u2264 4294967295 };\n    avg as u32",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "avg3",
+  "model": "claude-sonnet-5-6",
+  "body": "    let sum: u64 = a as u64 + b as u64 + c as u64;\n    prove! { sum \u2261 a + b + c };\n    let avg: u64 = sum / 3;\n    prove! { avg \u2264 u32::MAX };\n    avg as u32",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "avg_signed",
+  "model": "claude-haiku-5-5",
+  "body": "    let sum = (a as i64) + (b as i64);\n    let half = sum / 2;\n    prove! { half \u2264 2147483647 };\n    prove! { -2147483648 \u2264 half };\n    half as i32",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "avg_signed",
+  "model": "claude-sonnet-5-6",
+  "body": "        let sum: i64 = (a as i64) + (b as i64);\n        let half: i64 = sum / 2;\n        prove! { -2147483648 <= half && half <= 2147483647 };\n        half as i32",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "avg_signed",
+  "model": "claude-sonnet-5-6",
+  "body": "        let sum: i64 = (a as i64) + (b as i64);\n        let avg: i64 = sum / 2;\n        prove! { -2147483648 <= avg && avg <= 2147483647 };\n        avg as i32",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "avg_signed",
+  "model": "claude-sonnet-5-6",
+  "body": "    let sum: i64 = (a as i64) + (b as i64);\n    let avg: i64 = sum / 2;\n    prove! { -2147483648 <= avg && avg <= 2147483647 };\n    avg as i32",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "avg_signed",
+  "model": "claude-opus-5-6",
+  "body": "    let sum: i64 = (a as i64) + (b as i64);\n    let avg: i64 = sum / 2;\n    prove! { -2147483648 \u2264 avg };\n    prove! { avg \u2264 2147483647 };\n    avg as i32",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "avg_signed",
+  "model": "claude-opus-5-6",
+  "body": "    let sum: i64 = (a as i64) + (b as i64);\n    let avg: i64 = sum / 2;\n    prove! { -2147483648 \u2264 avg };\n    prove! { avg \u2264 2147483647 };\n    avg as i32",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "avg_signed",
+  "model": "claude-opus-5-6",
+  "body": "    let sum: i64 = (a as i64) + (b as i64);\n    let avg: i64 = sum / 2;\n    prove! { -2147483648 \u2264 avg };\n    prove! { avg \u2264 2147483647 };\n    avg as i32",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "fee",
+  "model": "claude-haiku-5-5",
+  "body": "    let capped: u128 = if bps > 10000 { 10000 } else { bps as u128 };\n    let r: u128 = (amount as u128) * capped / 10000;\n    prove! { r \u2264 (amount as u128) };\n    r as u64",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "fee",
+  "model": "claude-sonnet-5-5",
+  "body": "    let b: u128 = if bps > 10000 { 10000 } else { bps as u128 };\n    let p: u128 = (amount as u128) * b;\n    let r: u128 = p / 10000;\n    prove! { r \u2264 amount as u128 };\n    r as u64",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "fee",
+  "model": "claude-sonnet-5-5",
+  "body": "    let b: u128 = if bps > 10000 { 10000u128 } else { bps as u128 };\n    let r: u128 = (amount as u128) * b / 10000u128;\n    prove! { r \u2264 amount as u128 };\n    r as u64",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "fee",
+  "model": "claude-sonnet-5-5",
+  "body": "    let b: u128 = if bps > 10000 { 10000u128 } else { bps as u128 };\n    let prod: u128 = (amount as u128) * b;\n    let r: u128 = prod / 10000u128;\n    prove! { r <= amount as u128 };\n    r as u64",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "fee",
+  "model": "claude-sonnet-5-5",
+  "body": "        let a: u128 = amount as u128;\n        let b: u128 = if bps > 10000 { 10000u128 } else { bps as u128 };\n        let prod: u128 = a * b;\n        let r: u128 = prod / 10000u128;\n        prove! { b <= 10000 };\n        prove! { prod <= a * 10000 };\n        prove! { r <= a };\n        r as u64",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "fee",
+  "model": "claude-opus-5-5",
+  "body": "        let b: u128 = if bps > 10000 { 10000 } else { bps as u128 };\n        let product: u128 = (amount as u128) * b;\n        prove! { product \u2264 (amount as u128) * 10000 };\n        let q: u128 = product / 10000;\n        prove! { q \u2264 amount as u128 };\n        q as u64",
+  "stage": "prove",
+  "wrong_on": []
+ },
+ {
+  "task": "fee",
+  "model": "claude-opus-5-5",
+  "body": "    let b: u128 = if bps > 10000 { 10000u128 } else { bps as u128 };\n    let product: u128 = (amount as u128) * b;\n    prove! { product \u2264 (amount as u128) * 10000 };\n    let q: u128 = product / 10000u128;\n    prove! { q \u2264 amount as u128 };\n    q as u64",
+  "stage": "prove",
+  "wrong_on": []
+ }
+]

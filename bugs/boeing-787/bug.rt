@@ -1,0 +1,10 @@
+#![dialect(Rust)]
+
+// Boeing 787 generator control units, 2015: a count of hundredths of a second in 32 bits overflows after about 248 days.
+#[total]
+fn tick(hundredths: i32) -> i32
+{
+    hundredths + 1
+}
+
+fn main() { println!("ok"); }
