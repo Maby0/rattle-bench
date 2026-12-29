@@ -44,6 +44,11 @@ python3 check_tasks.py hard          # the tasks are sound
 python3 run.py --set hard --models haiku sonnet opus --repeats 3 --out results/hard.jsonl
 ```
 
+## Licence
+
+MIT, see [LICENSE](LICENSE). The proof files in `bugs/log4shell/` follow the loop example in Rattle's reference,
+which is Copyright 2026 Anthropic PBC under Apache-2.0.
+
 ## Not affiliated
 
 An independent project. Not affiliated with or endorsed by Anthropic or the Rattle Foundation.
