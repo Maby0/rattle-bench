@@ -11,6 +11,7 @@ machine-checked proofs. The question behind them: when an AI model writes the co
   optional `prove!` hints written the way Rust is written (`<=`, `as u128`, negative numerals, `u32::MAX`).
 - **Famous bugs in a few lines.** Models of the Java binary search midpoint, Heartbleed, the Bitcoin value overflow and
   the Boeing 787 counter are each refused by the prover, and their fixes prove.
+  Try them at [rattleplayground.dev](https://rattleplayground.dev/#bug-heartbleed), under "Famous bugs".
 - **A proof covers only what was asked for.** An unannotated file with an overflow in it comes back proved. One line,
   `#![total]`, makes the compiler check every function in the file.
 
