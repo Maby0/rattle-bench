@@ -64,7 +64,8 @@ and is refused by the prover; `fix.rt` proves. The only contract most need is `#
 - **Ariane 5 caveat.** Written as `bias as i16` the buggy code PROVES: `as` wraps silently and the prover accepts it.
   It is refused only as `i16::try_from(bias).unwrap()`. Converting a float with `as` also proves.
 - **Zune.** The endless loop is refused, but the proof that the fixed loop ends has not been written.
-- **The history of each bug has not been checked against a source.** Do that before publishing any of it.
+- **History.** Each bug's outline was checked against a source on 29 December (`bugs/README.md`). Two details are
+  inference, not record: the width and unit of the Boeing counter, and the exact sum that overflowed in Bitcoin.
 
 **What can be claimed.** "Written in Rattle and required to prove, this mistake does not compile." Not: "Rattle would
 have prevented Heartbleed". The originals were C, C++, Java and Ada, and these are models a few lines long.
